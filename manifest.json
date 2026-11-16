@@ -2,7 +2,15 @@
   "name": "Portale Buste Paga - Magrini R. & Ceci G. snc",
   "short_name": "Buste Paga",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "handle_links": "preferred",
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
   "background_color": "#1f7a4d",
   "theme_color": "#1f7a4d",
   "icons": [
