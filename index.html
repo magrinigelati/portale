@@ -1251,6 +1251,9 @@ document.querySelectorAll(".pw-box").forEach(b => {
   var eAndroid = /Android/.test(ua);
   var eSafariMac = /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua);
   var eFirefox = /Firefox/.test(ua);
+  // Samsung Internet: l'installazione da questo browser fa comparire l'avviso
+  // "App non sicura bloccata" di Play Protect. Si propone di aprire la pagina con Chrome.
+  var eSamsung = /SamsungBrowser/.test(ua);
   var promptInstallazione = null;
   var giaInstallata = false;
   var ICONA_CONDIVIDI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>';
@@ -1265,6 +1268,7 @@ document.querySelectorAll(".pw-box").forEach(b => {
 
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
+    if (eSamsung) return;
     promptInstallazione = e;
     if (giaInstallata) return;
     $("installa-ok").style.display = "";
@@ -1274,7 +1278,13 @@ document.querySelectorAll(".pw-box").forEach(b => {
   window.addEventListener("appinstalled", function () { nascondi(); });
 
   $("installa-ok").addEventListener("click", function () {
-    if (promptInstallazione) {
+    if (eSamsung) {
+      var qui = location.href.split("#")[0];
+      location.href = "intent://" + qui.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;"
+        + "S.browser_fallback_url=" + encodeURIComponent(qui) + ";end";
+      istruzioni("Se Chrome non si apre da solo: apri l'app <b>Chrome</b> e scrivi l'indirizzo <b>magrinigelati.it/portale</b>. Da l&igrave; tocca <b>Installa</b>.");
+      $("installa-ok").style.display = "";
+    } else if (promptInstallazione) {
       promptInstallazione.prompt();
       promptInstallazione.userChoice.then(function (scelta) {
         promptInstallazione = null;
@@ -1308,7 +1318,12 @@ document.querySelectorAll(".pw-box").forEach(b => {
   }
   // iPhone, Firefox e Safari su Mac non mandano nessun evento: la barra compare
   // con il pulsante che apre le istruzioni.
-  if (eIOS || eSafariMac || eFirefox) {
+  if (eSamsung) {
+    barra.querySelector(".testo small").textContent = "Si installa da Chrome.";
+    $("installa-ok").textContent = "Apri in Chrome";
+    $("installa-ok").style.fontSize = "15px"; $("installa-ok").style.padding = "10px 12px";
+    mostra();
+  } else if (eIOS || eSafariMac || eFirefox) {
     $("installa-ok").textContent = "Come si fa";
     mostra();
   }
