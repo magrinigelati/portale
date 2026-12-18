@@ -499,7 +499,7 @@ const SUPABASE_KEY = "sb_publishable_YR4hB8YzUDLfvwSGJsufTA_7aNZaNdo";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const NOMI_MESI = ["", "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
-                   "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"];
+                   "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre", "Tredicesima"];
 
 let profilo = null;        // riga della tabella dipendenti
 let recuperoInCorso = false;
@@ -748,6 +748,7 @@ let confermeAttive = true;   // false se il database non ha ancora lo script 07:
 
 function titoloDocumento(b) {
   const eBusta = (b.tipo || "busta_paga") === "busta_paga";
+  if (eBusta && b.mese === 13) return "Tredicesima " + b.anno + (b.pagina > 1 ? " (pagina " + b.pagina + ")" : "");
   if (eBusta) return "Busta paga di " + NOMI_MESI[b.mese] + " " + b.anno + (b.pagina > 1 ? " (pagina " + b.pagina + ")" : "");
   const d = b.descrizione || "Documento";
   return d.includes(String(b.anno)) ? d : d + " " + b.anno;
@@ -1099,7 +1100,7 @@ async function mostraAdmin() {
   if (!selAnno.options.length) {
     const oggi = new Date();
     for (let a = oggi.getFullYear(); a >= oggi.getFullYear() - 5; a--) selAnno.add(new Option(a, a));
-    for (let m = 1; m <= 12; m++) selMese.add(new Option(NOMI_MESI[m], m));
+    for (let m = 1; m <= 13; m++) selMese.add(new Option(NOMI_MESI[m], m));
     selMese.add(new Option("Certificazione Unica (CU)", 0));
     // default: ultimo mese che ha buste caricate, altrimenti il mese precedente
     let m = oggi.getMonth(); let a = oggi.getFullYear();
