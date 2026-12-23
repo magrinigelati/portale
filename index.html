@@ -195,7 +195,12 @@
   #installa .istruzioni.visibile { display: block; }
   #installa .istruzioni svg { width: 18px; height: 18px; vertical-align: -3px; }
   body.con-installa { padding-bottom: 120px; }
-  footer { text-align: center; color: var(--grigio); font-size: 13px; line-height: 1.6; padding: 24px 16px; border-top: 1px solid var(--bordo); margin-top: 20px; }
+  footer { text-align: center; color: var(--grigio); font-size: 13px; line-height: 1.45; padding: 18px 16px; border-top: 1px solid var(--bordo); margin-top: 0; }
+  /* piè di pagina sempre in fondo, anche se la pagina è corta */
+  body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  body > main { flex: 1 0 auto; width: 100%; box-sizing: border-box; }
+  #btn-privacy { position: relative; font-size: inherit; line-height: inherit; }
+  #btn-privacy::after { content: ""; position: absolute; inset: -6px -16px -14px; }
   footer .logo { width: 90px; height: 62px; display: block; margin: 0 auto 8px; }
   .stato { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; }
   .stato.esteso { white-space: normal; }
@@ -386,9 +391,10 @@
   <strong>Magrini R. &amp; Ceci G. snc</strong><br>
   Sede legale: Via Norvegia, 5 - 64026 Roseto degli Abruzzi (TE)<br>
   P.IVA e C.F. 00257660670<br>
-  Tel. 085 8941066 - info@magrinigelati.it - PEC magrinigelati@pec.it - www.magrinigelati.it<br>
-  <span style="display:inline-block;margin-top:8px">Portale riservato ai dipendenti</span>
-  <div style="margin-top:10px"><button class="link" id="btn-privacy" style="font-size:12px">Informativa privacy</button></div>
+  Tel. 085 8941066 - info@magrinigelati.it<br>
+  PEC magrinigelati@pec.it - www.magrinigelati.it<br>
+  <span>Portale riservato ai dipendenti</span>
+  <div><button class="link" id="btn-privacy">Informativa privacy</button></div>
 </footer>
 
 <div id="installa" aria-live="polite">
